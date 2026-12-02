@@ -1,443 +1,175 @@
-# SOAPEngine
+<p align="center">
+  <img src="soapengine.png" alt="SOAPEngine" width="50%">
+</p><br/>
 
-![Stars](https://img.shields.io/github/stars/priore/SOAPEngine.svg) ![Forks](https://img.shields.io/github/forks/priore/SOAPEngine.svg)  [![Version](https://img.shields.io/cocoapods/v/SOAPEngine.svg?style=flat)](http://cocoapods.org/pods/SOAPEngine) [![Language](https://img.shields.io/badge/languages-Swift%20%7C%20ObjC-red.svg)]() [![Platform](https://img.shields.io/badge/platforms-iOS%20%7C%20tvOS%20%7C%20macOS-red.svg)](http://cocoapods.org/pods/SOAPEngine) [![License](https://img.shields.io/cocoapods/l/SOAPEngine.svg?style=flat)](http://cocoapods.org/pods/SOAPEngine) 
+[![Release](https://img.shields.io/badge/release-2.0.0--beta.1-blue.svg)](https://github.com/priore/SOAPEngine/releases)
+[![Swift Package Manager](https://img.shields.io/badge/Swift%20Package%20Manager-compatible-brightgreen.svg)](#install)
+[![Swift](https://img.shields.io/badge/Swift-6.2-orange.svg)](#install)
+[![Language](https://img.shields.io/badge/languages-Swift%20%7C%20ObjC-red.svg)]()
+[![Platform](https://img.shields.io/badge/platforms-iOS%2015%20%7C%20macOS%2012%20%7C%20tvOS%2015%20%7C%20watchOS%209-red.svg)](#requirements)
+[![License](https://img.shields.io/github/license/priore/SOAPEngine.svg)](LICENSE.md)
+[![Stars](https://img.shields.io/github/stars/priore/SOAPEngine.svg)](https://github.com/priore/SOAPEngine)
+[![Forks](https://img.shields.io/github/forks/priore/SOAPEngine.svg)](https://github.com/priore/SOAPEngine/forks)
+[![Last commit](https://img.shields.io/github/last-commit/priore/SOAPEngine.svg)](https://github.com/priore/SOAPEngine/commits/beta/2.0)
+[![Issues](https://img.shields.io/github/issues/priore/SOAPEngine.svg)](https://github.com/priore/SOAPEngine/issues)
 
-This generic [SOAP](http://www.wikipedia.org/wiki/SOAP) client allows you to access web services using a your [iOS](http://www.wikipedia.org/wiki/IOS) app, [Mac OS X](http://www.wikipedia.org/wiki/OS_X) app and [Apple TV](http://www.apple.com/tv/) app.
+SOAPEngine is a generic [SOAP](http://www.wikipedia.org/wiki/SOAP) client library, written in Swift and usable from Swift and Objective-C, to call web services from iOS, macOS, tvOS and watchOS apps.
 
-With this Framework you can create [iPhone](http://www.wikipedia.org/wiki/IPhone), [iPad](http://www.wikipedia.org/wiki/IPad), [Mac OS X](http://www.wikipedia.org/wiki/OS_X) and [AppleTv](http://www.apple.com/tv/) apps that supports [SOAP](http://www.wikipedia.org/wiki/SOAP) Client Protocol. This framework able executes methods at remote web services with [SOAP](http://www.wikipedia.org/wiki/SOAP) standard protocol.
+> **SOAPEngine 2.0 is a beta** (`2.0.0-beta.1`). XML signature and encryption have been checked with WCF services and SOAP 1.1 only. For tvOS and watchOS only the builds are checked. The previous version, 1.x, is on the [`1.x` branch](https://github.com/priore/SOAPEngine/tree/1.x).
+
+**Documentation:** [wiki](https://github.com/priore/SOAPEngine/wiki) · [migrating from 1.x](MIGRATION.md) · [changelog](CHANGELOG.md)
 
 ## Features
-* Support both 2001 (v1.1) and 2003 (v1.2) [XML](http://www.wikipedia.org/wiki/XML) schema.
-* Support array, array of structs, dictionary and sets.
-* Support for user-defined object with serialization of complex data types and array of complex data types, even embedded multilevel structures.
-* Supports [ASMX](http://www.wikipedia.org/wiki/ASP.NET#Other_files) Services, [WCF](http://www.wikipedia.org/wiki/Windows_Communication_Foundation) Services ([SVC](http://www.wikipedia.org/wiki/ASP.NET#Other_files)) and now also the [WSDL](http://www.wikipedia.org/wiki/Web_Services_Description_Language) definitions.
-* Supports [Basic](http://www.wikipedia.org/wiki/Basic_access_authentication), [Digest](http://www.wikipedia.org/wiki/Digest_access_authentication) and [NTLM](http://www.wikipedia.org/wiki/Integrated_Windows_Authentication) Authentication, [WS-Security](http://www.wikipedia.org/wiki/WS-Security), Client side Certificate and custom security header.
-* Supports [iOS](http://www.wikipedia.org/wiki/IOS) Social Account to send [OAuth2.0](http://www.wikipedia.org/wiki/OAuth) token on the request.
-* [AES256](http://www.wikipedia.org/wiki/Advanced_Encryption_Standard) or [3DES](http://www.wikipedia.org/wiki/Triple_DES) Encrypt/Decrypt data without [SSL](http://www.wikipedia.org/w/index.php?title=Transport_Layer_Security) security.
-* An example of service and how to use it is included in source code.
 
-## Requirements for [iOS](http://www.wikipedia.org/wiki/IOS)
-* [iOS](http://www.wikipedia.org/wiki/IOS) 8.0 and later
-* [Xcode](http://www.wikipedia.org/wiki/Xcode) 8.0 or later
-* Security.framework
-* Accounts.framework
-* Foundation.framework
-* UIKit.framework
-* libxml2.dylib
+* SOAP 1.1 and 1.2, [WCF](http://www.wikipedia.org/wiki/Windows_Communication_Foundation) `basicHttpBinding`, ASMX services, WSDL, REST (XML) mode, MTOM/XOP.
+* Arrays, dictionaries, sets, user-defined objects, Swift structs and enums, also nested.
+* Results as dictionary, `Data`, JSON `String` or `Decodable` types.
+* Basic, Digest, NTLM, WS-Security user name, Bearer token, PayPal and custom header authentication; client certificates and certificate pinning.
+* WS-Security XML signature and encryption (RSA-OAEP, AES-256-CBC, RSA-SHA256), verified against WCF.
+* AES256 of parameter and reply values.
+* Delegate, closures and notifications; `async`/`await`, asynchronous and synchronous requests.
 
+## Requirements
 
-## Requirements for [Mac OS X](http://www.wikipedia.org/wiki/OS_X)
-* [OS X](http://www.wikipedia.org/wiki/OS_X) 10.9 and later
-* [Xcode](http://www.wikipedia.org/wiki/Xcode) 8.0 or later
-* Security.framework
-* Accounts.framework
-* Foundation.framework
-* AppKit.framework
-* Cocoa.framework
-* libxml2.dylib
+iOS 15, macOS 12, tvOS 15, watchOS 9 or later. The library links `libxml2` and `Security`. For tvOS and watchOS only the builds are verified.
 
+## Install
 
-## Requirements for [Apple TV](http://www.apple.com/tv/)
-* [iOS](http://www.wikipedia.org/wiki/IOS) 9.0 and later
-* [Xcode](http://www.wikipedia.org/wiki/Xcode) 8.0 or later
-* Security.framework
-* Foundation.framework
-* UIKit.framework
-* libxml2.dylib
+SOAPEngine is distributed as a Swift package. In Xcode choose *File > Add Package Dependencies*, enter `https://github.com/priore/SOAPEngine`, choose the dependency rule *Exact Version* and enter `2.0.0-beta.1`. In a `Package.swift`:
 
+```swift
+.package(url: "https://github.com/priore/SOAPEngine.git", exact: "2.0.0-beta.1")
+```
 
-## Limitations
-* for [WCF](http://www.wikipedia.org/wiki/Windows_Communication_Foundation) services, only supports basic http bindings ([basicHttpBinding](https://msdn.microsoft.com/library/ms731361.aspx)).
-* in [Mac OS X](http://www.wikipedia.org/wiki/OS_X) unsupported image objects, instead you can use the [NSData](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSData_Class/index.html).
+It needs Xcode 26 or later (Swift 6.2). It is built and tested with Xcode 27.2; older versions have not been tried.
 
-## Known issues
-- **Swift 4**: the library is currently written in Objective-C and when you import the swift library you will get build errors like this `The use of Swift 3 @objc inference in Swift 4 mode is deprecated`.
+**CocoaPods:** 2.0 is installed with Swift Package Manager only. Nothing changes for the 1.x versions already on CocoaPods.
 
-	For silent this warning is need sets `Swift 3 @objc Inference` to default value in the the Build settings of target. __but It's not all__; the classes used to create requests must be declared with `@objcMembers` and `NSObject`, eg:
+It depends on two packages under the MIT license, resolved automatically:
 
-	``` swift
-	class MyClass { ... }
-
-    let param = MyClass()
-    // ...
-    // ...
-    let soap = SOAPEngine()
-    soap.setValue(param, forKey: "myKey")
-    // ...
-    // ...
-	```
-
-	the declaration of MyClass must become :
-
-	``` swift
-	@objcMembers class MyClass: NSObject { ... }
-	```
-
-## Security for Xcode 8.x or later
-From the new Xcode 8 is required an additional setting for the apps, if this setting does not exist you will see a log message like this:
-
-`App Transport Security has blocked a cleartext HTTP (http://) resource load since it is insecure. Temporary exceptions can be configured via your app's Info.plist file.`
-
-To resolve this, add few keys in info.plist, the steps are:
-
-1. Open `info.plist` file of your project.
-2. Add a Key called `NSAppTransportSecurity` as a Dictionary.
-3. Add a Subkey called `NSAllowsArbitraryLoads` as Boolean and set its value to YES as like following image.
-
-![NSAppTransportSecurity](https://github.com/priore/SOAPEngine/raw/master/screen/NSAppTransportSecurity.png)
-
-ref link: http://stackoverflow.com/a/32631185/4069848
-
-## Migrate from 1.43 to 1.44
-This version (1.44) was designed to optimize performance and remove older functionality.
-
-There are no substantial differences but no longer uses delegates with xml in string format, now just uses the format of the data already parsed and converted into a dictionary.
-
-The peculiarity of this version is now works completely in secondary tasks, so all delegates, notifications and closures, now are generated in secondary tasks. If in these delegates are necessary to update the UI, will be necessary to perform the update in a main thread, in this case will be necessary to use `dispatch_async(dispatch_get_main_queue(), ^{...})` for Objective-C language, or `DispatchQueue.main.async {...}` for Swift language.
-
-If no data is retrieved, after a request, an error may be generated with the following message : *"SOAPEngine no valid response, try again with actionNamespaceSlash set to YES or/and responseHeader set to YES"*.
+* [Fuzi](https://github.com/cezheng/Fuzi) by Ce Zheng, from the fork [priore/Fuzi](https://github.com/priore/Fuzi): 3.1.3 plus faster reading of element attributes. The fork keeps the name `Fuzi`: an app cannot also depend on the original, directly or through another package.
+* [HTMLSpecialCharacters](https://github.com/sonsongithub/HTMLSpecialCharacters) by sonson.
 
 ## How to use
-with [**Delegates**](https://developer.apple.com/library/ios/documentation/General/Conceptual/CocoaEncyclopedia/DelegatesandDataSources/DelegatesandDataSources.html) :
 
-``` objective-c
-	#import "SOAPEngine.h"
+```swift
+import SOAPEngine
 
-	// standard soap service (.asmx)
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
-	soap.delegate = self; // use SOAPEngineDelegate
+let soap = SOAPEngine()
 
-	// each single value
-	[soap setValue:@"my-value1" forKey:@"Param1"];
-	[soap setIntegerValue:1234 forKey:@"Param2"];
-	// service url without ?WSDL, and you can search the soapAction in the WSDL
-	[soap requestURL:@"http://www.my-web.com/my-service.asmx" 
-		  soapAction:@"http://www.my-web.com/My-Method-name"];
- 
-	#pragma mark - SOAPEngine Delegates
+soap.setParam("Genesis", forKey: "BookName")
+soap.setParam(1, forKey: "chapter")
 
-	- (void)soapEngine:(SOAPEngine *)soapEngine didFinishLoadingWithDictionary:(NSDictionary *)dict data:(NSData *)data {
-        	// read data from a dataset table
-        	NSArray *list = [dict valueForKeyPath:@"NewDataSet.Table"];
-	}
+soap.didComplete { @Sendable (result: SOAPEngine.Dictionary?, statusCode) in
+    print(result as Any)
+}
+
+soap.didFailed { @Sendable statusCode, error in
+    print(error as Any)
+}
+
+soap.requestURL("https://www.example.com/service.asmx",
+                soapAction: "http://www.example.com/GetVerses")
 ```
 
-with [**Block programming**](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Blocks/Articles/00_Introduction.html) :
+Callbacks arrive on a secondary thread (`requestQueue` / `parsingQueue`): move to the main queue before updating the user interface. Keep `@Sendable` on the closures: in a Swift 6 project that puts code on the main actor by default, without it Swift reports a data race while the app runs.
 
-``` objective-c
-	#import "SOAPEngine.h"
-	
-	// TODO: your user object
-	MyClass myObject = [[MyClass alloc] init];
-	
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
-	soap.version = VERSION_WCF_1_1; // WCF service (.svc)
-	
-	// service url without ?WSDL, and you can search the soapAction in the WSDL
-	[soap requestURL:@"http://www.my-web.com/my-service.svc"
-		  soapAction:@"http://www.my-web.com/my-interface/my-method"
-			   value:myObject
-			completeWithDictionary:^(NSInteger statusCode, NSDictionary *dict) {
-				NSLog(@"%@", dict);
-			} failWithError:^(NSError *error) {
-				NSLog(@"%@", error);
-			}];
-```	
+`didComplete` also decodes into your own `Decodable` types. `syncRequestURL(_:soapAction:)` is the blocking form: do not call it on the main thread.
 
-directly from [**WSDL**](http://www.wikipedia.org/wiki/Web_Services_Description_Language) (*not recommended is slow*) :
+The reply dictionary holds the elements of the result. Set `soap.xPath = "/*/*"` to get the whole message (`Header` and `Body`).
 
-``` objective-c
-	#import "SOAPEngine.h"
-	
-	// TODO: your user object
-	MyClass myObject = [[MyClass alloc] init];
-	
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
-	
-	// service url with WSDL, and operation (method name) without tempuri
-	[soap requestWSDL:@"http://www.my-web.com/my-service.amsx?wsdl"
-		    operation:@"my-method-name"
-			    value:myObject
-			completeWithDictionary:^(NSInteger statusCode, NSDictionary *dict) {
+A delegate adopts `SOAPEngineProtocol`; notifications are listed in `SOAPEngine.Nofitication`. When a reply does not match its request, the request is sent once more with the other form of `actionNamespaceSlash`.
 
-              NSLog(@"Result: %@", dict);
+One engine may run several calls at the same time. A call keeps the settings, parameters, closures and delegate that the engine had when it started: a later change is for the calls that start later (set closures before `requestURL`). Certificates and authorization are copied too; other objects that you give, such as those inside `header`, are not: do not change them while a call runs, and do not change the engine on one thread while another starts a call. `statusCode`, `response`, `mimeParts` and the value getters, such as `stringValue()`, show the latest call that ended; `soapAction`, `methodName` and `currentRequestURL` the latest request prepared. With calls that overlap, use what the callbacks give you. `cancel()` cancels every call in flight, from any thread; events already being delivered on another thread go on.
 
-			} failWithError:^(NSError *error) {
+### async/await
 
-				NSLog(@"%@", error);
-			}];
-```	
+```swift
+soap.setParam("Genesis", forKey: "BookName")
 
-with [**Notifications**](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSNotificationCenter_Class/index.html) :
-
-``` objective-c
-	#import "SOAPEngine.h"
-
-	// TODO: your user object
-	MyClass myObject = [[MyClass alloc] init];
-	
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
-	soap.version = VERSION_WCF_1_1; // WCF service (.svc)
-		
-    [[NSNotificationCenter defaultCenter] 
-    			addObserver:self 
-    			   selector:@selector(soapEngineDidFinishLoading:) 
-    				   name:SOAPEngineDidFinishLoadingNotification 
-    				 object:nil];
-	
-	// service url without ?WSDL, and you can search the soapAction in the WSDL
-	[soap requestURL:@"http://www.my-web.com/my-service.svc" 
-		  soapAction:@"http://www.my-web.com/my-interface/my-method"
-		  	   value:myObject];
-	
-	#pragma mark - SOAPEngine Notifications
-	
-	- (void)soapEngineDidFinishLoading:(NSNotification*)notification
-	{
-    	SOAPEngine *engine = notification.object; // SOAPEngine object
-    	NSDictionary *result = [engine dictionaryValue];
-    	NSLog(@"%@", result);
-	}
+let result = try await soap.asyncRequestURL("https://www.example.com/service.asmx",
+                                            soapAction: "http://www.example.com/GetVerses")
+print(result.dictionary as Any)      // or: let verses: Verses = try result.decode()
 ```
 
-[**Synchronous**]() request :
+`streamRequestURL` gives the progress too, with `for try await`. A cancelled `Task` cancels its own request. Delegate, notifications and progress closures keep working; `didComplete` and `didFailed` are not called for these requests. See the [wiki](https://github.com/priore/SOAPEngine/wiki/Using-SOAPEngine-with-SwiftUI-and-Async-Await).
 
-``` objective-c
-	#import "SOAPEngine.h"
-	
-	NSError *error = nil;
-    SOAPEngine *soap = [[SOAPEngine alloc] init];
-    soap.responseHeader = YES; // use only for non standard MS-SOAP service like PHP
-    NSDictionary *dict = [soap syncRequestURL:@"http://www.my-web.com/my-service.amsx" 
-    						soapAction:@"http://tempuri.org/my-method" error:&error];
-    NSLog(@"error: %@, result: %@", error, dict)
+### Authentication
+
+```swift
+soap.authorization.type = .basicAuth   // .basic, .digest, .wssSecurity, .token, .custom, ...
+soap.authorization.username = "my-username"
+soap.authorization.password = "my-password"
 ```
 
-[**Swift**](http://www.wikipedia.org/wiki/Swift_programming_language) language :
+A server can make an application spend memory and time. `maximumReplySize` stops a reply, once decompressed, as soon as it is longer (default 0, no limit: set it above your largest attachment). `maximumAttributes` (default 1000) refuses, before parsing it, XML with an element that has more attributes: the parser of the system takes a time that grows with their square. With it also refused are a document type other than a plain one (an internal DTD subset, even written inside a comment or CDATA), encodings not compatible with ASCII or UTF-16, and decrypted parts that are not UTF-8; 0 removes these checks (for the reply to a signed request, only the limit on the attributes).
 
-``` swift
-        var soap = SOAPEngine()
-        soap.userAgent = "SOAPEngine"
-        soap.actionNamespaceSlash = true
-        soap.version = VERSION_1_1
-        soap.responseHeader = true // use only for non standard MS-SOAP service
-        
-        soap.setValue("param-value", forKey: "param-name")
-        soap.requestURL("http://www.my-web.com/my-service.asmx",
-            soapAction: "http://www.my-web.com/My-Method-name",
-            completeWithDictionary: { (statusCode : Int, 
-            					 dict : [AnyHashable : Any]?) -> Void in
-                
-                var result:Dictionary = dict! as Dictionary
-                print(result)
-                
-            }) { (error : Error?) -> Void in
-                
-                print(error)
-        }
-```
-	
-settings for [**SOAP Authentication**](http://www.whitemesa.com/soapauth.html) :
+When the server asks for authentication (Basic, Digest, NTLM), user name and password are given only to the host, port and scheme of the request, or to the same host after a redirect from `http` to `https`. Such a question for Basic is answered only over `https`; with `selfSigned = true` the certificate is not checked, so any server can receive the password. Digest and NTLM are answered over `http` too, where an attacker on the network can capture the answer and attack it offline or relay it: use `https`. The `.basic` type is different: it writes its header on every request, whatever the address. Credentials saved in `URLCredentialStorage` are not used. Basic and Digest are verified against Apache; NTLM, WS-Security user name and MTOM/XOP against WCF services. Of the WS-Security user name, WCF takes only the password in clear (`.wssSecurityText`); the digest form (`.wssSecurity`) is checked against an implementation of the OASIS profile.
 
-``` objective-c
-	#import "SOAPEngine.h"
+`enableMTOM` does not change the namespace of the operation: for a WCF service whose actions end with the contract and the operation, set `version = .version_wcf_1_1` (SOAP 1.1), as without MTOM.
 
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
-	
-	// authorization
-	soap.authorizationMethod = SOAP_AUTH_BASIC; // basic auth
-	soap.username = @"my-username";
-	soap.password = @"my-password";
-	
-	// TODO: your code here...
-	
-```	
+`.digest` and `.digest_RCF2617` also write the header before the server asks: set `realm` and `nonce` (and, for `.digest_RCF2617`, `opaque`) with the values of the server, otherwise the server refuses the first request and its question is then answered. The header uses the method of the request unless you set `method`; a `didBeforeSendingURLRequest` hook that changes method, address or body does not rewrite it. `.digest_RCF2617` counts its requests in `count`. `md5-sess` and `auth-int` have not been tried on a server.
 
-settings for Social [**OAuth2.0**](http://www.wikipedia.org/wiki/OAuth) token :
+`nonce`, `created` and `method` that you do not set are chosen for each request, and the properties do not show what is sent. A value that you set is sent with every request, until you assign a new `AuthorizationType`.
 
-``` objective-c
-	#import "SOAPEngine.h"
-	#import <Accounts/Accounts.h>
+### Server and client certificates
 
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
-	
-	// token authorization
-	soap.authorizationMethod = SOAP_AUTH_SOCIAL;
-	soap.apiKey = @"1234567890"; // your apikey https://dev.twitter.com/
-	soap.socialName = ACAccountTypeIdentifierTwitter;
-	
-	// TODO: your code here...
-	
-```	
-
-[**Encryption/Decryption**](https://it.wikipedia.org/wiki/Advanced_Encryption_Standard) data without SSL/HTTPS :
-
-``` objective-c
-	#import "SOAPEngine.h"
-
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
-	soap.encryptionType = SOAP_ENCRYPT_AES256; // or SOAP_ENCRYPT_3DES
-	soap.encryptionPassword = @"my-password";
-
-	// TODO: your code here...
-	
-```	
-
-Params with [**Attributes**](http://www.w3schools.com/xml/xml_attributes.asp) :
-
-``` objective-c
-    // book
-    NSMutableDictionary *book = [NSMutableDictionary dictionaryWithObject:@"Genesis" forKey:@"name"];
-    // chapter
-    NSDictionary *attr = @{@"order": @"asc"};
-    NSDictionary *child = [soap dictionaryForKey:@"chapter" value:@"1" attributes:attr];
-    [book addEntriesFromDictionary:child]; // add chapter to book
-    // book attributes
-    [soap setValue:book forKey:@"Book" attributes:@{@"rack": @"2"}];
-```
-it builds a request like this:
-``` xml
-    <Book rack="2">
-        <name>Genesis</name>
-        <chapter order="asc">1</chapter>
-    </Book>
+```swift
+soap.certificates = [
+    // the certificate of the server (DER)
+    SOAPEngine.Certificate(fileName: serverCerPath, type: .pinning),
+    // the identity of the client
+    SOAPEngine.Certificate(fileName: clientP12Path, password: password, type: .default)
+]
 ```
 
-[**PAYPAL**](http://www.paypal.com) example with certificate :
+A file name is looked for in the main bundle; a path works too (use a full one). A `.default` certificate without a `password` uses that of `authorization`. With a `.pinning` certificate the server must show exactly that certificate (only the first `.pinning` one counts, and a renewed server certificate needs a new file). The system must trust it as well, unless `selfSigned = true`: then only the pin counts, and neither the host name nor the dates are checked, which is the way to pin a self-signed server. `selfSigned = true` without a pin accepts any server: use it for tests only. Pinning does nothing for an `http` address. The `.default` identity is sent when a server asks for a client certificate, the server a redirect leads to included.
 
-``` objective-c
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
+### XML signature and encryption
 
-    // PAYPAL associates a set of API credentials with a specific PayPal account
-    // you can generate credentials from this https://developer.paypal.com/docs/classic/api/apiCredentials/
-    // and convert to a p12 from terminal use :
-    // openssl pkcs12 -export -in cert_key_pem.txt -inkey cert_key_pem.txt -out paypal_cert.p12
-    soap.authorizationMethod = SOAP_AUTH_PAYPAL;
-    soap.username = @"support_api1.your-username";
-    soap.password = @"your-api-password";
-    soap.clientCerficateName = @"paypal_cert.p12";
-    soap.clientCertificatePassword = @"certificate-password";
-    soap.responseHeader = YES;
-    // use paypal for urn:ebay:api:PayPalAPI namespace
-    [soap setValue:@"0" forKey:@"paypal:ReturnAllCurrencies"];
-    // use paypal1 for urn:ebay:apis:eBLBaseComponents namespace
-    [soap setValue:@"119.0" forKey:@"paypal1:Version"]; // ns:Version in WSDL file
-    // certificate : https://api.paypal.com/2.0/ sandbox https://api.sandbox.paypal.com/2.0/
-    // signature : https://api-3t.paypal.com/2.0/ sandbox https://api-3t.sandbox.paypal.com/2.0/
-    [soap requestURL:@"https://api.paypal.com/2.0/"
-          soapAction:@"GetBalance" completeWithDictionary:^(NSInteger statusCode, NSDictionary *dict) {
-          
-        NSLog(@"Result: %@", dict);
-        
-    } failWithError:^(NSError *error) {
-    
-        NSLog(@"%@", error);
-    }];
-          	
-```	
+```swift
+soap.certificates = [
+    SOAPEngine.Certificate(fileName: clientP12Path, password: password, type: .sign),
+    // the server certificate; use .verification to check the reply and not encrypt the request
+    SOAPEngine.Certificate(fileName: serverCerPath, type: .encryption)
+]
+```
 
-[**Magento 2**](http://devdocs.magento.com) login example :
+A signed request needs the server certificate, and its reply is accepted only if the signature is valid. The before-parsing hooks and the notifications of the received data get the reply **before it is verified**. Do not send again by itself, in a loop, a signed request whose reply cannot be verified. For a service that you do not trust set `maximumReplySize` too. Such a reply could still be one that the server sent earlier, within the time of its timestamp: for a service that sends the `SignatureConfirmation` of WS-Security 1.1 (WCF with `RequireSignatureConfirmation`), set `requiresSignatureConfirmation = true`, and only a reply that confirms the signature of its own request is read. A single `.signAndEncryption` certificate does everything alone.
 
-``` objective-c
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
-    soap.selfSigned = YES; // only for invalid https certificates
-    soap.responseHeader = YES;
-    soap.actionNamespaceSlash = NO;
-    soap.envelope = @"xmlns:urn=\"urn:Magento\"";
-    [soap setValue:@"your-username" forKey:@"username"];
-    [soap setValue:@"your-apykey" forKey:@"apiKey"];
-    [soap requestURL:@"https://your-magentohost/api/v2_soap/"
-          soapAction:@"urn:Mage_Api_Model_Server_V2_HandlerAction#login"
-completeWithDictionary:^(NSInteger statusCode, NSDictionary *dict)
-	{
-        NSLog(@"Login return: %@", [soap stringValue]);
-        
-    } failWithError:^(NSError *error) {
-        
-        NSLog(@"%@", error);
-    }];
-```	
+### AES256 of values
 
-[**Upload file**]() :
+```swift
+// set it before the parameters, or the request is not sent
+soap.encryptionPassword = "my-password"
+```
 
-``` objective-c
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
+The default block mode is ECB, the format of version 1.x: equal values give equal ciphertexts. `encryptionMode = .cbc` uses a random IV; neither mode protects integrity. Use TLS in any case.
 
-	// read local file
-    NSData *data = [NSData dataWithContentsOfFile:@"my_video.mp4"];
+### Parameters with attributes
 
-	// send file data
-    [soap setValue:data forKey:@"video"];
-    [soap requestURL:@"http://www.my-web.com/my-service.asmx"
-          soapAction:@"http://www.my-web.com/UploadFile"
-          completeWithDictionary:^(NSInteger statusCode, NSDictionary *dict) {
-              
-              NSLog(@"Result: %@", dict);
-              
-          } failWithError:^(NSError *error) {
-    
-              NSLog(@"%@", error);
-          }];
-          	
-```	
+```swift
+soap.setParam(["name": "Genesis",
+               "chapter": SOAPEngine.ValueAttributes(value: 1, attributes: ["order": "asc"])],
+              forKey: "Book",
+              attributes: ["rack": "2"])
+```
 
-[**Download file**]() :
+Attribute values are escaped. A tag or attribute name that is not a valid XML name stops the request with an error.
 
-``` objective-c
-	SOAPEngine *soap = [[SOAPEngine alloc] init];
+## Migrating from 1.x
 
-	// send filename to remote webservice
-    [soap setValue:"my_video.mp4" forKey:@"filename"];
-    [soap requestURL:@"http://www.my-web.com/my-service.asmx"
-          soapAction:@"http://www.my-web.com/DownloadFile"
-          completeWithDictionary:^(NSInteger statusCode, NSDictionary *dict) {
-            
-            // local writable directory
-			NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
-			NSString *filePath = [[paths firstObject] stringByAppendingPathComponent:@"my_video.mp4"];
+The 1.x methods, properties, delegates and notification names are still declared, as deprecated or unavailable API with a message. 3DES and social login are not available. The license key is not needed any more.
 
-			// the service returns file data in the tag named video
-			NSData *data = dict[@"video"];
-		    [data writeToFile:@"my_video.mp4" atomically:YES];
-              
-          } failWithError:^(NSError *error) {
-    
-              NSLog(@"%@", error);
-          }];
-          	
-```	
+Some behaviour changed without a compiler message, for example a Swift delegate has one method to rename: read [MIGRATION.md](MIGRATION.md) before you update.
 
-## Optimizations
-First of all, if you note a slowdown in the response of the request, try to change the value of the property named `actionNamespaceSlash`.
-After, when using the method named `requestWSDL` three steps are performed : 
+## Cleartext HTTP
 
-1. retrieve the WSDL with an http request.
-2. processing to identify the soapAction.
-3. calls the method with an http request.
+App Transport Security blocks `http://` addresses: see the Apple documentation of `NSAppTransportSecurity` if your service has no TLS.
 
-this is not optimized, very slow, instead you can use the optimization below : 
+## License
 
-1. retrieving manually the SOAPAction directly from WSDL (once with your favorite browser).
-2. use the method named requestURL instead of requestWSDL without WSDL extension.
-
-## Install in your apps
-#### With Cocoapods
-
-Read the ["Getting Started" guide](https://github.com/priore/SOAPEngine/wiki/Cocoapods-Installation-guide)
-
-#### Cocoapods and Swift
-
-Read the [Integrating SOAPEngine with a Swift project](https://github.com/priore/SOAPEngine/wiki/Integrating-SOAPEngine-with-a-Swift-project)
-
-#### Standard installation
-Read the ["Standard Installation" guide](https://github.com/priore/SOAPEngine/wiki/Standard-Installation)
+Copyright © 2012-2026 Priore. SOAPEngine is released under the Apache License 2.0: see [LICENSE.md](LICENSE.md).
 
 ## Support Development
 If this project has been helpful to you, please consider making a small donation. Your support is crucial for funding new features, covering hosting costs, or simply buying me a coffee! Every contribution, big or small, is highly appreciated.
@@ -450,4 +182,3 @@ Scan the code below with your cryptocurrency wallet or copy the address.
 |`BTC Address (SegWit) : bc1q6mxjea7xfjprl70k80jt8gyqxjvp5j6pa9yzxs`
 
 This address can only accept BTC (Bitcoin). To avoid losing assets, do NOT send other currencies to this address.
-
