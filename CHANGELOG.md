@@ -6,56 +6,120 @@ SOAPEngine 2.0 is a rewrite in Swift, usable from Swift and Objective-C. Most 1.
 
 ### New
 - watchOS support, besides iOS, macOS and tvOS.
-- `async`/`await`: `asyncRequestURL` returns the reply, `streamRequestURL` gives the progress and then the reply; a cancelled `Task` cancels its own request; your tests can create the result (`RequestResult`) and the failure (`RequestError`). Closures of progress, delegate and notifications keep working.
+- `async`/`await`:
+  - `asyncRequestURL` returns the reply
+  - `streamRequestURL` gives the progress and then the reply
+  - a cancelled `Task` cancels its own request
+  - your tests can create the result (`RequestResult`) and the failure (`RequestError`)
+  - closures of progress, delegate and notifications keep working
 - typed results: `didComplete` and `syncRequestURL` also give your `Decodable` types, `Data` or a JSON `String`.
 - Swift structs and enums as parameters, also nested in arrays and dictionaries.
-- `SOAPExcludedParamsProtocol` (`SOAPExcludedParamsObjCProtocol` for Objective-C classes): a type given to `setParam` lists the properties that are not sent. Without it every stored property is sent, the private ones too. A tuple, or an enum with associated values, that holds such a type is not sent.
-- MTOM/XOP attachments (`enableMTOM`, `mimeParts`, `mimePart(id:)`, `didMimeParts`); a request with a `MIME` attachment is not sent unless `enableMTOM` is on with a SOAP version, and one with a `MIME` value in the SOAP `header`, or with a line break or another control character in the headers of a part, is never sent.
-- a request whose SOAP action or `soapActionRequest` holds a line break, another control character, a double quote or a backslash is not sent; with MTOM and SOAP 1.2 the content type and the headers of the root part carry the action that is sent (`soapActionRequest` included).
+- `SOAPExcludedParamsProtocol` (`SOAPExcludedParamsObjCProtocol` for Objective-C classes): a type given to `setParam` lists the properties that are not sent.
+  - without it every stored property is sent, the private ones too
+  - a tuple, or an enum with associated values, that holds such a type is not sent
+- MTOM/XOP attachments (`enableMTOM`, `mimeParts`, `mimePart(id:)`, `didMimeParts`):
+  - a request with a `MIME` attachment is not sent unless `enableMTOM` is on with a SOAP version
+  - a request with a `MIME` value in the SOAP `header`, or with a line break or another control character in the headers of a part, is never sent
+- a request whose SOAP action or `soapActionRequest` holds a line break, another control character, a double quote or a backslash is not sent.
+- with MTOM and SOAP 1.2 the content type and the headers of the root part carry the action that is sent (`soapActionRequest` included).
 - REST mode with XML replies (`version = .rest`, `restMethod`).
-- WS-Security XML signature and encryption of messages, with certificate types `.sign`, `.encryption`, `.verification` and `.signAndEncryption`. The reply to a signed request is read only after it is verified.
+- WS-Security XML signature and encryption of messages, with certificate types `.sign`, `.encryption`, `.verification` and `.signAndEncryption`.
+  - the reply to a signed request is read only after it is verified
 - `requiresSignatureConfirmation`: only the reply that confirms the signature of its own request is accepted (WS-Security 1.1).
 - `.digest_RCF2617`: Digest authentication as in RFC 2617.
-- one engine may run several requests at the same time; `cancel` cancels all of them; an event already being delivered on another thread may still arrive.
+- one engine may run several requests at the same time:
+  - `cancel` cancels all of them
+  - an event already being delivered on another thread may still arrive
 - `maximumReplySize` stops a reply that is too long (off by default).
 - optional CBC mode for the AES256 encryption of values (`encryptionMode`).
 - `cachePolicy`, `encoding`, and your own queues (`requestQueue`, `parsingQueue`).
 
 ### Changed since 1.x
-- minimum versions: iOS 15, macOS 12, tvOS 15, watchOS 9; Xcode 26 or later (Swift 6.2) is needed.
-- distributed as a Swift package only: no CocoaPods pod and no prebuilt framework. It depends on a fork of `Fuzi` and on `HTMLSpecialCharacters`: your app cannot also depend on the original `Fuzi`.
+- minimum versions:
+  - iOS 15, macOS 12, tvOS 15, watchOS 9
+  - Xcode 26 or later (Swift 6.2) is needed
+- distributed as a Swift package only:
+  - no CocoaPods pod and no prebuilt framework
+  - it depends on a fork of `Fuzi` and on `HTMLSpecialCharacters`
+  - your app cannot also depend on the original `Fuzi`
 - the default `requestTimeout` is 60 seconds (it was 20).
-- sync requests block the calling thread instead of running its run loop: **do not call them on the main thread**. A request that transfers nothing for longer than `requestTimeout` throws a timeout error; a sync request made from a callback works, and when that callback runs on `requestQueue` or `parsingQueue` it uses neither; a cancelled one throws `NSURLErrorCancelled`. They do not replace your `didComplete` and `didFailed`.
-- callbacks arrive on a background thread, on `requestQueue` or `parsingQueue`: move to the main queue before you update the user interface.
-- a new limit is on by default: a reply or WSDL is refused when an element has more than `maximumAttributes` attributes (1000), when it has an internal DTD subset, or when its encoding is UTF-7, EBCDIC or another one not compatible with ASCII or UTF-16.
-- the same check also looks inside comments and CDATA, and requires a standard XML declaration, a plain document type and, for an encrypted reply, UTF-8. 0 removes these checks; for the reply to a signed request it removes only the limit on the attributes.
+- sync requests block the calling thread instead of running its run loop: **do not call them on the main thread**.
+  - a request that transfers nothing for longer than `requestTimeout` throws a timeout error
+  - a sync request made from a callback works, and when that callback runs on `requestQueue` or `parsingQueue` it uses neither
+  - a cancelled one throws `NSURLErrorCancelled`
+  - they do not replace your `didComplete` and `didFailed`
+- callbacks arrive on a background thread, on `requestQueue` or `parsingQueue`:
+  - move to the main queue before you update the user interface
+- a new limit is on by default: a reply or WSDL is refused when:
+  - an element has more than `maximumAttributes` attributes (1000)
+  - it has an internal DTD subset
+  - its encoding is UTF-7, EBCDIC or another one not compatible with ASCII or UTF-16
+- the same check:
+  - also looks inside comments and CDATA
+  - requires a standard XML declaration, a plain document type and, for an encrypted reply, UTF-8
+  - 0 removes these checks; for the reply to a signed request it removes only the limit on the attributes
 - closures, delegate and notifications are all called: a closure no longer replaces the delegate.
-- each request keeps the settings, parameters and closures that the engine had when it started: set them before `requestURL`. `statusCode`, `response`, `mimeParts` and the value getters change when a request ends: inside the callbacks that run while a reply is read, use their arguments.
+- each request keeps the settings, parameters and closures that the engine had when it started:
+  - set them before `requestURL`
+  - `statusCode`, `response`, `mimeParts` and the value getters change when a request ends: inside the callbacks that run while a reply is read, use their arguments
 - a Swift delegate must rename `soapEngine(_:didBeforeSending:)` to `soapEngine(_:didBeforeSendingURLRequest:)`, or it is not called.
-- attribute values are always escaped; a request with an invalid XML name or character, a colon in `soapNamespace` or text that the encoding cannot write is not sent, and you get an error.
-- without a sub-key, binary data and booleans inside arrays are sent as `base64Binary` and `boolean`. `legacyArrayItemNames` gives the 1.x names: set it before the parameters.
-- user name and password answer an authentication challenge only for the host, port and scheme you called (or the same host after a redirect from `http` to `https`), and a Basic challenge only over `https`. Credentials saved in `URLCredentialStorage` are not used.
-- when you set a `.pinning` certificate, the server must show exactly that one also with `selfSigned` on: in 1.x `selfSigned` came before the pin. If your pinned certificate is out of date, the connection is now refused.
-- every WS-Security request has a new nonce and creation time, which the `nonce` and `created` properties do not show. A value that you set is sent with every request, and a server may refuse the repetition.
-- Digest headers have quoted values (`.digest` keeps the older form without quality of protection). They use the method of the request unless you set `method`, and they are written again for the request that the before-sending hooks leave (not a header that a hook changed). `count` counts the requests of one `nonce`: it restarts with another one, and a request with a generated nonce sends 1.
-- AES256: set `encryptionPassword` before the parameters; with a value added before it, with the password or `encryptionMode` changed after a value, with a value that cannot be encrypted, or with the 1.x `encryptionType` set to AES256 and no password, the request is not sent. The default format is that of 1.x (ECB); a 1.x peer cannot read CBC.
-- a request no longer changes your settings (`actionQuotes`, `actionNamespaceSlash`, `restMethod`, `retrievesAttributes`), and each one sends its own SOAPAction: `soapActionRequest` stays `nil` unless you set it.
+- attribute values are always escaped.
+- a request with an invalid XML name or character, a colon in `soapNamespace` or text that the encoding cannot write is not sent, and you get an error.
+- without a sub-key, binary data and booleans inside arrays are sent as `base64Binary` and `boolean`.
+  - `legacyArrayItemNames` gives the 1.x names: set it before the parameters
+- user name and password answer an authentication challenge:
+  - only for the host, port and scheme you called (or the same host after a redirect from `http` to `https`)
+  - a Basic challenge only over `https`
+  - credentials saved in `URLCredentialStorage` are not used
+- when you set a `.pinning` certificate:
+  - the server must show exactly that one also with `selfSigned` on: in 1.x `selfSigned` came before the pin
+  - if your pinned certificate is out of date, the connection is now refused
+- every WS-Security request has a new nonce and creation time, which the `nonce` and `created` properties do not show.
+  - a value that you set is sent with every request
+  - a server may refuse the repetition
+- Digest headers have quoted values (`.digest` keeps the older form without quality of protection).
+  - they use the method of the request unless you set `method`
+  - they are written again for the request that the before-sending hooks leave (not a header that a hook changed)
+  - `count` counts the requests of one `nonce`: it restarts with another one, and a request with a generated nonce sends 1
+- AES256: set `encryptionPassword` before the parameters.
+  - the request is not sent:
+    - with a value added before the password
+    - with the password or `encryptionMode` changed after a value
+    - with a value that cannot be encrypted
+    - with the 1.x `encryptionType` set to AES256 and no password
+  - the default format is that of 1.x (ECB); a 1.x peer cannot read CBC
+- a request no longer changes your settings (`actionQuotes`, `actionNamespaceSlash`, `restMethod`, `retrievesAttributes`).
+- each request sends its own SOAPAction: `soapActionRequest` stays `nil` unless you set it.
 - the library prints no requests or replies: use the before-sending and before-parsing hooks to see them.
 - dictionary keys, attributes and set items are sent in sorted order.
 - in REST mode a request with `.basicAuth`, `.wssSecurity`, `.wssSecurityText`, `.paypal`, or `.custom` with a `header`, is not sent: REST has no SOAP header for those credentials.
 - the content type of a `MIME` part is guessed from the signature at the start of its data.
-- a SOAP fault is reported with its fault string, also with HTTP status 500; its code and the SOAP 1.2 subcodes are in the `userInfo` of the error (`SOAPEngine.faultCodeKey`, `SOAPEngine.faultSubcodesKey`); the message, the code and each subcode are cut to at most 1000 Unicode scalars.
-- `mimePart(id:)` needs the whole Content-ID, with or without `<>`, and in an MTOM reply only an element named `Include` stands for a part, every one of them when several are side by side.
+- a SOAP fault is reported with its fault string, also with HTTP status 500.
+  - its code and the SOAP 1.2 subcodes are in the `userInfo` of the error (`SOAPEngine.faultCodeKey`, `SOAPEngine.faultSubcodesKey`)
+  - the message, the code and each subcode are cut to at most 1000 Unicode scalars
+- `mimePart(id:)` needs the whole Content-ID, with or without `<>`.
+- in an MTOM reply only an element named `Include` stands for a part, every one of them when several are side by side.
 - with `retrievesAttributes`, repeated values all have the `value` / `attributes` shape.
-- the 1.x single-value getters (`stringValue()` and the others) read the first value in the order of the reply, those of the SOAP header last; with a JSON or XML held in a text, the first in alphabetical order.
+- the 1.x single-value getters (`stringValue()` and the others):
+  - they read the first value in the order of the reply, those of the SOAP header last
+  - with a JSON or XML held in a text, they read the first in alphabetical order
 - `clearValues()` clears the parameters and attachments of the request; `mimeParts` keeps those of the last reply.
-- a successful reply that is not SOAP (not XML for REST) is an error; an empty one is a success with no result. After a failed request the earlier result is no longer readable.
-- `didBeforeParsingResponseData`: a closure that returns `nil` stops the parsing; a delegate that returns `nil` keeps the data.
-- upload size: the `didSendDataSize` closure and `SOAPEngineProtocol` method get the bytes sent so far and the bytes to send (1.x: the latest piece and the bytes to send). The deprecated 1.x methods and the notification give the same values as before.
-- with `xsdDataTypes`, a `Double` inside an array is declared `double` (1.x: `float`; element names do not change), and a `Date` is declared `date` when `dateFormat` writes no time.
+- a successful reply that is not SOAP (not XML for REST) is an error; an empty one is a success with no result.
+- after a failed request the earlier result is no longer readable.
+- `didBeforeParsingResponseData`:
+  - a closure that returns `nil` stops the parsing
+  - a delegate that returns `nil` keeps the data
+- upload size: the `didSendDataSize` closure and `SOAPEngineProtocol` method get the bytes sent so far and the bytes to send (1.x: the latest piece and the bytes to send).
+  - the deprecated 1.x methods and the notification give the same values as before
+- with `xsdDataTypes`:
+  - a `Double` inside an array is declared `double` (1.x: `float`; element names do not change)
+  - a `Date` is declared `date` when `dateFormat` writes no time
 - dates are written and read with the `en_US_POSIX` locale and the Gregorian calendar, whatever the settings of the device; the time zone is still that of the device.
-- download size: the closures get the total received so far, and -1 when the total is unknown. The `didReceiveDataSize` notification carries, as before, the size and data of the new part, and 0 when the total is unknown.
-- when the reply is an envelope with nothing inside it and its namespace does not match the request, the request may be sent once more with the other form of `actionNamespaceSlash` (1.x reported an error); signed and REST requests never are. **Set `actionNamespaceSlash` to what your service needs, above all for operations that must not run twice.**
+- download size: the closures get the total received so far, and -1 when the total is unknown.
+  - the `didReceiveDataSize` notification carries, as before, the size and data of the new part, and 0 when the total is unknown
+- when the reply is an envelope with nothing inside it and its namespace does not match the request, the request may be sent once more with the other form of `actionNamespaceSlash` (1.x reported an error).
+  - signed and REST requests never are
+  - **Set `actionNamespaceSlash` to what your service needs, above all for operations that must not run twice.**
 - `licenseKey` is deprecated and does nothing: the library is under the Apache 2.0 license.
 - Objective-C: `@import SOAPEngine;`. The 1.x method names and the `SOAP_AUTH_…` values are kept, many of them as deprecated: see [MIGRATION.md](MIGRATION.md).
 
@@ -71,15 +135,26 @@ SOAPEngine 2.0 is a rewrite in Swift, usable from Swift and Objective-C. Most 1.
 - an engine used for several operations no longer sends the `SOAPAction` header of its first request.
 - fixed a possible crash when no data reaches the engine, for example when you parse the reply yourself.
 - `Content-Length` is the size of the body in bytes.
-- images are sent as PNG files: 1.x sent their raw pixels, which a service cannot open as an image. An image that cannot be converted stops the request with an error.
+- images are sent as PNG files: 1.x sent their raw pixels, which a service cannot open as an image.
+  - an image that cannot be converted stops the request with an error
 
 ### Security
-- a redirect that would send the body of a request again (307 and 308, and for REST methods other than POST also 301 and 302) is followed only to the same host, port and scheme, or from `http` to `https` on the same host. To another server it is an error, with the HTTP status of the redirect as its code, because the body may hold passwords and your data.
-- a redirect that drops the body is still followed to another server, but only with the `Accept`, `Accept-Encoding`, `Accept-Language`, `User-Agent` and `MIME-Version` headers: not with yours, cookies or `SOAPAction`.
-- a client certificate is sent with the other certificates of its `.p12`; from macOS 15 (iOS 18, tvOS 18, watchOS 11) reading it asks the system to keep the keychain untouched, before that on macOS it may add its private key and certificates to the keychain of the user.
+- a redirect that would send the body of a request again (307 and 308, and for REST methods other than POST also 301 and 302):
+  - it is followed only to the same host, port and scheme, or from `http` to `https` on the same host
+  - to another server it is an error, with the HTTP status of the redirect as its code, because the body may hold passwords and your data
+- a redirect that drops the body is still followed to another server:
+  - only with the `Accept`, `Accept-Encoding`, `Accept-Language`, `User-Agent` and `MIME-Version` headers
+  - not with yours, cookies or `SOAPAction`
+- a client certificate is sent with the other certificates of its `.p12`.
+  - from macOS 15 (iOS 18, tvOS 18, watchOS 11) reading it asks the system to keep the keychain untouched
+  - before that on macOS it may add its private key and certificates to the keychain of the user
 - adding a client certificate does not change how the server is checked: it must be trusted, unless `selfSigned` is on without a pinned certificate.
 - the `.basic` authorization writes its header on every request, `http` addresses included: the rules on authentication challenges do not limit it. Use `https`.
-- signed requests (new in 2.0): they need the certificate of the server (`.verification` or `.encryption`) or are not sent, and the reply to an encrypted request must be encrypted. The fault of an HTTP error that cannot be verified is not the message of the error: it is in `userInfo` under `SOAPEngine.unverifiedFaultStringKey`, cut to at most 1000 Unicode scalars. A 1.x delegate receives, as data, the verified `Body` in a new envelope, in UTF-8.
+- signed requests (new in 2.0):
+  - they need the certificate of the server (`.verification` or `.encryption`) or are not sent
+  - the reply to an encrypted request must be encrypted
+  - the fault of an HTTP error that cannot be verified is not the message of the error: it is in `userInfo` under `SOAPEngine.unverifiedFaultStringKey`, cut to at most 1000 Unicode scalars
+  - a 1.x delegate receives, as data, the verified `Body` in a new envelope, in UTF-8
 
 ### Known limitations
 - XML signature and encryption are tested with WCF services and SOAP 1.1 only.
