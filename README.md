@@ -6,6 +6,14 @@ This generic [SOAP](http://www.wikipedia.org/wiki/SOAP) client allows you to acc
 
 With this Framework you can create [iPhone](http://www.wikipedia.org/wiki/IPhone), [iPad](http://www.wikipedia.org/wiki/IPad), [Mac OS X](http://www.wikipedia.org/wiki/OS_X) and [AppleTv](http://www.apple.com/tv/) apps that supports [SOAP](http://www.wikipedia.org/wiki/SOAP) Client Protocol. This framework able executes methods at remote web services with [SOAP](http://www.wikipedia.org/wiki/SOAP) standard protocol.
 
+> [!NOTE]
+> **SOAPEngine 2.0 beta is available.** A rewrite in Swift for iOS, macOS, tvOS and watchOS, installed with Swift Package Manager. This page and this branch stay on SOAPEngine 1.x.
+>
+> - Code and README: [`beta/2.0` branch](https://github.com/priore/SOAPEngine/tree/beta/2.0)
+> - Migrating from 1.x: [MIGRATION.md](https://github.com/priore/SOAPEngine/blob/beta/2.0/MIGRATION.md)
+> - What is new: [CHANGELOG.md](https://github.com/priore/SOAPEngine/blob/beta/2.0/CHANGELOG.md)
+> - Add it to your app: `.package(url: "https://github.com/priore/SOAPEngine.git", branch: "beta/2.0")`
+
 ## Features
 * Support both 2001 (v1.1) and 2003 (v1.2) [XML](http://www.wikipedia.org/wiki/XML) schema.
 * Support array, array of structs, dictionary and sets.
